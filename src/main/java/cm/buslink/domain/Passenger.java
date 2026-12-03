@@ -24,7 +24,16 @@ public final class Passenger {
         if (phoneNumber == null || phoneNumber.trim().isEmpty()) {
             throw new IllegalArgumentException("Passenger phone number cannot be empty");
         }
-        return phoneNumber.trim();
+        String normalized = phoneNumber.trim().replaceAll("[\\s()-]", "");
+        String localNumber = normalized.startsWith("+237")
+                ? normalized.substring(4)
+                : normalized;
+        if (!localNumber.matches("6\\d{8}")) {
+            throw new IllegalArgumentException(
+                    "Phone number must be a Cameroon mobile number"
+            );
+        }
+        return "+237" + localNumber;
     }
 
     public String getName() {
