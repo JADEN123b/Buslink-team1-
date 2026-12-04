@@ -61,7 +61,7 @@ public class Route {
     public double getDistance() {
         return distance;
     }
-
+//Sets the distance after validating that it is greater than zero and not NaN or infinite. If the validation fails, an IllegalArgumentException is thrown.
     public void setDistance(double distance) {
         if (distance <= 0 || Double.isNaN(distance)
                 || Double.isInfinite(distance)) {
