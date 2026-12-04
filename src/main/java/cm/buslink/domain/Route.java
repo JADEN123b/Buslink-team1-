@@ -2,7 +2,7 @@ package cm.buslink.domain;
 
 
 public class Route {
-
+//Route class represents a route with a unique identifier, departure location, destination location, and distance between the two locations.
     private String routeId;
     private String departure;
     private String destination;
@@ -19,7 +19,7 @@ public class Route {
     public String getRouteId() {
         return routeId;
     }
-
+//Sets the route ID after validating that it is not null or empty. If the validation fails, an IllegalArgumentException is thrown.
     public void setRouteId(String routeId) {
         if (routeId == null || routeId.trim().isEmpty()) {
             throw new IllegalArgumentException(
