@@ -30,31 +30,26 @@ public class Passenger {
     }
 
     // Validate email
-    public void setEmail(String email) {
+   public void setEmail(String email) {
+    email = email.trim();
 
-       if (email == null ||
-    !email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
-
-    throw new IllegalArgumentException("Invalid email address");
-} 
-
-        this.email = email;
+    if (!email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+        throw new IllegalArgumentException("Invalid email address");
     }
+
+    this.email = email;
+}
 
     // Validate phone
-    public void setPhone(String phone) {
+  public void setPhone(String phone) {
+    phone = phone.replaceAll("[\\s-]", "");
 
-        if (phone == null ||
-            !phone.matches("\\+?[0-9]{9,15}")) {
-
-            throw new IllegalArgumentException(
-                "Invalid phone number"
-            );
-        }
-
-        this.phone = phone;
+    if (!phone.matches("\\+?\\d{9,15}")) {
+        throw new IllegalArgumentException("Invalid phone number");
     }
 
+    this.phone = phone;
+}
     // Validate age
     public void setAge(int age) {
 
