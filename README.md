@@ -1,4 +1,4 @@
-# BusLink
+# BusLink - Regional Transit System
  
 ![CI](https://github.com/<your-account>/buslink-<team>/actions/workflows/ci.yml/badge.svg)
  
