@@ -33,7 +33,7 @@ public class Route {
     public String getDeparture() {
         return departure;
     }
-
+//Sets the departure location after validating that it is not null or empty. If the validation fails, an IllegalArgumentException is thrown.
     public void setDeparture(String departure) {
         if (departure == null || departure.trim().isEmpty()) {
             throw new IllegalArgumentException(
